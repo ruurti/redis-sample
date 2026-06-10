@@ -1,6 +1,7 @@
 services:
   redis_offical:
     image: redis:latest
+    restart: unless-stopped
     ports:
       - 6379:6379
     command: redis-server --protected-mode no
@@ -14,6 +15,7 @@ services:
 
   redis_insight:
     image: redis/redisinsight:latest
+    restart: unless-stopped
     ports:
       - 5540:5540
     environment:
